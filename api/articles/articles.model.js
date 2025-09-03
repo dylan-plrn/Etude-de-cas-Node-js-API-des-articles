@@ -7,11 +7,17 @@ const articleSchema = Schema({
     type: Schema.Types.ObjectId,
     ref: "User",
   },
+  state: {
+    type: String,
+    required: true,
+    enum: {
+      values: ["draft", "published"],
+      message: "{VALUE} is not a correct state",
+    },
+  }
 });
 
-let Article;
-
-module.exports = Article = model("Article", articleSchema);
+module.exports = model("Article", articleSchema);
 
 /*async function test() {
   const articles = await Article.find().populate({
